@@ -1,0 +1,210 @@
+:root {
+    --bg-main: #0c0c0c;
+    --bg-card: #161616;
+    --bg-input: #1f1f1f;
+    --text-primary: #d4d4d4; /* Instead of white */
+    --text-secondary: #8c8c8c;
+    --border-color: #2e2e2e;
+    
+    --hover-bg: #262626;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    
+    --color-hate: #6e2c2c;      /* Deep burgundy */
+    --color-offensive: #7a5e22; /* Deep olive/gold */
+    --color-neutral: #4a4a4a;   /* Neutral mid-gray */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+header {
+    text-align: center;
+}
+
+header h1 {
+    font-weight: 300;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+.input-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+textarea {
+    width: 100%;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    resize: vertical;
+    transition: var(--transition);
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #555555;
+    background-color: #242424;
+}
+
+textarea::placeholder {
+    color: #666666;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+button {
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+button:hover {
+    background-color: var(--hover-bg);
+    border-color: #555555;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Result Card */
+.result-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.result-card.show {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+.result-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.confidence-badge {
+    font-size: 0.85rem;
+    background-color: var(--bg-input);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+/* Dynamic State Colors for the result card border/glow */
+.result-card.hate-speech {
+    border-color: var(--color-hate);
+    box-shadow: 0 0 20px rgba(110, 44, 44, 0.2);
+}
+.result-card.hate-speech #classification {
+    color: #cc6666;
+}
+
+.result-card.offensive {
+    border-color: var(--color-offensive);
+    box-shadow: 0 0 20px rgba(122, 94, 34, 0.2);
+}
+.result-card.offensive #classification {
+    color: #c4a15a;
+}
+
+.result-card.neutral {
+    border-color: var(--color-neutral);
+    box-shadow: 0 0 20px rgba(74, 74, 74, 0.2);
+}
+.result-card.neutral #classification {
+    color: #a3a3a3;
+}
+
+/* Progress bar */
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background-color: var(--bg-input);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fill-hate { background-color: var(--color-hate); }
+.fill-offensive { background-color: var(--color-offensive); }
+.fill-neutral { background-color: var(--color-neutral); }

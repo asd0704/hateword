@@ -1,0 +1,25 @@
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.env
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+
+# Test cache
+.pytest_cache/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Note: models/ is not ignored because the weights (hateword_model.pth) are < 10MB
+# data/cleaned/ is not ignored so the project runs out of the box after cloning
+data/glove/

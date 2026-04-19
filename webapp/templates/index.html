@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hate Word Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Load a classy font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Text Classifier</h1>
+            <p>Analyze text for offensive or hateful terminology.</p>
+        </header>
+
+        <main>
+            <div class="input-card">
+                <textarea id="text-input" placeholder="Type or paste your text here..." rows="4"></textarea>
+                <div class="actions">
+                    <button id="analyze-btn">Analyze Text</button>
+                </div>
+            </div>
+
+            <div id="result-box" class="result-card hidden">
+                <div class="result-label">
+                    <span id="classification">Neutral</span>
+                    <span id="confidence" class="confidence-badge">99%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('analyze-btn');
+            const input = document.getElementById('text-input');
+            const resultBox = document.getElementById('result-box');
+            const classification = document.getElementById('classification');
+            const confidence = document.getElementById('confidence');
+            const progressFill = document.getElementById('progress-fill');
+
+            btn.addEventListener('click', async () => {
+                const text = input.value.trim();
+                if (!text) return;
+
+                // Loading state
+                btn.textContent = 'Analyzing...';
+                btn.disabled = true;
+                resultBox.classList.remove('show');
+                
+                try {
+                    const response = await fetch('/predict', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ text })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.error) {
+                        alert(data.error);
+                        return;
+                    }
+
+                    // Update UI
+                    classification.textContent = data.label;
+                    confidence.textContent = `${data.confidence}% Confidence`;
+                    progressFill.style.width = `${data.confidence}%`;
+                    
+                    // Reset styling classes
+                    resultBox.className = 'result-card show';
+                    progressFill.className = 'progress-fill';
+                    
+                    if (data.label === 'Hate Speech') {
+                        resultBox.classList.add('hate-speech');
+                        progressFill.classList.add('fill-hate');
+                    } else if (data.label === 'Offensive') {
+                        resultBox.classList.add('offensive');
+                        progressFill.classList.add('fill-offensive');
+                    } else {
+                        resultBox.classList.add('neutral');
+                        progressFill.classList.add('fill-neutral');
+                    }
+
+                } catch (err) {
+                    console.error(err);
+                    alert("Error analyzing text.");
+                } finally {
+                    btn.textContent = 'Analyze Text';
+                    btn.disabled = false;
+                }
+            });
+            
+            // Allow Command/Ctrl + Enter to submit
+            input.addEventListener('keydown', (e) => {
+                if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+                    btn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
